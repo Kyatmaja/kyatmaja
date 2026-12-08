@@ -3,8 +3,8 @@ import { ArrowUpRight } from 'lucide-react';
 
 const nav = [
   ['Home', '/'], ['About', '/about'], ['Experience', '/experience'], ['Business', '/business'],
-  ['Organizations', '/organizations'], ['Academic', '/academic'], ['Publications', '/publications'],
-  ['Awards', '/awards'], ['Media', '/media'], ['Contact', '/contact']
+  ['Organizations', '/organizations'], ['Academic', '/academic'], ['Certification', '/certifications'],
+  ['Publications', '/publications'], ['Awards', '/awards'], ['Media', '/media'], ['Contact', '/contact']
 ];
 
 export function SiteHeader() {
