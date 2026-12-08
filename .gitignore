@@ -1,5 +1,15 @@
+# dependencies
 node_modules
+
+# next.js build & static export output
 .next
 out
-.DS_Store
 *.tsbuildinfo
+next-env.d.ts
+
+# local env files
+.env*.local
+
+# macOS & Windows system files
+.DS_Store
+Thumbs.db
