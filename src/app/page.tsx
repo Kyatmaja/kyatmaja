@@ -1,9 +1,9 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowDown,
   ArrowUpRight,
-  Award,
   BookOpen,
   BriefcaseBusiness,
   Building2,
@@ -21,29 +21,38 @@ import {
   publications,
 } from '@/data/profile';
 
+export const metadata: Metadata = {
+  title: 'Kyatmaja Lookman — Pemimpin Industri Logistik, Praktisi Hukum & Akademisi',
+  description:
+    'Situs resmi Dr. Kyatmaja Lookman, B.Com., S.H., M.H., M.B.A., Ak. — Direktur Utama PT. Lookman Djaja Logistics, Ketua Umum KAMSELINDO, praktisi hukum, kurator, mediator, dan akademisi.',
+  alternates: {
+    canonical: 'https://www.kyatmaja.com',
+  },
+};
+
 const areas = [
   {
     icon: Truck,
     title: 'Transportasi & Logistik',
-    text: 'Kepemimpinan pada PT. Lookman Djaja Logistics, PT. Lookman Djaja Karoseri, serta ekosistem multimoda dan keselamatan angkutan.',
+    text: 'Kepemimpinan pada PT. Lookman Djaja Logistics, PT. Lookman Djaja Land, serta ekosistem multimoda dan keselamatan angkutan darat.',
     href: '/business',
   },
   {
     icon: Building2,
     title: 'Kepemimpinan & Organisasi',
-    text: `${experience.length} peran profesional lintas perusahaan dan ${organizations.length} kepengurusan organisasi nasional, profesi, serta keselamatan.`,
+    text: `${experience.length} peran strategis lintas perusahaan dan ${organizations.length} kepengurusan organisasi nasional, termasuk Ketua Umum KAMSELINDO dan IKATI SESKO TNI.`,
     href: '/experience',
   },
   {
     icon: Scale,
-    title: 'Hukum, Regulasi & Sertifikasi',
-    text: `Praktik hukum, regulasi usaha, serta ${certifications.length} pelatihan dan sertifikasi kompetensi nasional maupun internasional.`,
+    title: 'Hukum, Kurator, Mediator & Sertifikasi',
+    text: `Praktik hukum di Kantor Hukum Kamselindo dan Rekan, kurator & pengurus kepailitan, mediator, serta ${certifications.length} pelatihan dan sertifikasi nasional maupun internasional.`,
     href: '/about',
   },
   {
     icon: BookOpen,
     title: 'Akademik, Riset & Penghargaan',
-    text: `${education.length} jenjang pendidikan & program strategis, ${publications.length} publikasi ilmiah, serta ${awards.length} penghargaan.`,
+    text: `Doktor Manajemen Teknologi ITS dan Dosen Universitas Kalbis dengan ${education.length} jenjang pendidikan, ${publications.length} publikasi ilmiah logistik & hukum, serta ${awards.length} penghargaan.`,
     href: '/academic',
   },
 ];
@@ -55,15 +64,16 @@ export default function Home() {
         <div className="hero-grain" />
         <div className="hero-copy">
           <p className="eyebrow light">
-            <span /> PROFIL PROFESIONAL
+            <span /> {profile.shortName.toUpperCase()} — PROFIL RESMI
           </p>
           <h1>
-            Memimpin dengan
-            <br />
+            {profile.shortName}: memimpin dengan{' '}
             <em>perspektif lintas bidang.</em>
           </h1>
           <p className="hero-intro">
-            Saya {profile.fullName}. {profile.subheadline}
+            Saya {profile.fullName} — Direktur Utama PT. Lookman Djaja Logistics, Ketua Umum
+            KAMSELINDO, praktisi hukum, kurator, mediator, akuntan, dan akademisi.{' '}
+            {profile.subheadline}
           </p>
           <div className="hero-actions">
             <Link href="/about" className="button button-copper">
@@ -74,7 +84,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="hero-social">
-            <span>PROFIL & AKTIVITAS</span>
+            <span>PROFIL &amp; AKTIVITAS</span>
             <Link href="/media">
               MEDIA SOSIAL <ArrowUpRight size={13} />
             </Link>
@@ -84,7 +94,7 @@ export default function Home() {
           <div className="portrait-frame">
             <Image
               src="/images/kyatmaja-lookman.jpg"
-              alt={`Foto profesional ${profile.shortName}`}
+              alt={`${profile.fullName} — Pemimpin Industri Logistik Lookman Djaja, Ketua Umum KAMSELINDO, Praktisi Hukum dan Akademisi`}
               fill
               priority
               sizes="(max-width: 800px) 80vw, 38vw"
@@ -93,7 +103,7 @@ export default function Home() {
           </div>
           <div className="portrait-caption">
             <span>{profile.shortName.toUpperCase()}</span>
-            <small>BUSINESS · TRANSPORTATION · LEGAL · ACADEMIC</small>
+            <small>TRANSPORTATION · LOGISTICS · LEGAL · ACADEMIC</small>
           </div>
           <div className="hero-index">
             <span></span>
@@ -101,7 +111,7 @@ export default function Home() {
         </div>
         <div className="hero-bottom">
           <span>JAKARTA, INDONESIA</span>
-          <span>BUSINESS LEADERSHIP & THOUGHT LEADERSHIP</span>
+          <span>BUSINESS LEADERSHIP &amp; THOUGHT LEADERSHIP</span>
           <span>EXPLORE THE PROFILE ↓</span>
         </div>
       </section>
@@ -114,13 +124,14 @@ export default function Home() {
           </p>
           <div className="intro-detail">
             <p>
-              Perjalanan profesional saya berangkat dari industri transportasi dan logistik, lalu
-              berkembang ke berbagai bidang yang saling terhubung: kepemimpinan perusahaan,
-              karoseri, praktik hukum, organisasi, dan pendidikan tinggi.
+              Perjalanan profesional saya berangkat dari industri transportasi dan logistik bersama
+              Lookman Djaja Group, lalu berkembang ke berbagai bidang yang saling terhubung:
+              kepemimpinan perusahaan, praktik hukum, mediasi dan kepailitan, organisasi keselamatan
+              nasional (KAMSELINDO), serta pendidikan tinggi.
             </p>
             <p>
-              Website ini merangkum perjalanan profesional, pendidikan, sertifikasi, publikasi, dan
-              penghargaan yang tercatat dalam curriculum vitae.
+              Situs resmi ini merangkum rekam jejak profesional, pendidikan, sertifikasi kompetensi,
+              publikasi ilmiah, dan penghargaan nasional maupun internasional.
             </p>
             <Link href="/about" className="text-link">
               Baca profil lengkap <ArrowUpRight size={16} />
@@ -179,8 +190,9 @@ export default function Home() {
             Mari membuka <em>percakapan.</em>
           </h2>
           <p>
-            Untuk kolaborasi profesional, diskusi industri, kegiatan akademik, atau undangan sebagai
-            narasumber, silakan kunjungi halaman kontak.
+            Untuk kolaborasi profesional, diskusi industri logistik dan keselamatan transportasi,
+            pendampingan hukum, kegiatan akademik, atau undangan sebagai narasumber, silakan
+            kunjungi halaman kontak.
           </p>
           <Link href="/contact" className="button button-copper">
             Halaman kontak <ArrowUpRight size={16} />
