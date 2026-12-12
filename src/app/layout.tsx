@@ -73,11 +73,6 @@ const personStructuredData = {
 };
 
 export const metadata: Metadata = {
-<<<<<<< HEAD
-  metadataBase: new URL('https://kyatmaja.com'),
-  title: { default: 'Kyatmaja Lookman | Professional Profile', template: '%s | Kyatmaja Lookman' },
-  description: 'Profil profesional Kyatmaja Lookman: kepemimpinan bisnis, transportasi dan logistik, praktik hukum, akademik, serta publikasi.',
-=======
   metadataBase: new URL('https://www.kyatmaja.com'),
   title: {
     default: 'Kyatmaja Lookman — Pemimpin Industri Logistik, Praktisi Hukum & Akademisi',
@@ -114,20 +109,11 @@ export const metadata: Metadata = {
     'manajemen teknologi ITS',
     'publikasi ilmiah logistik',
   ],
->>>>>>> 5022fe4 (enrich SEO metadata dan person schema)
   icons: {
     icon: '/icon.svg',
     shortcut: '/icon.svg',
     apple: '/icon.svg',
   },
-<<<<<<< HEAD
-  openGraph: { title: 'Kyatmaja Lookman | Professional Profile', description: 'Business leadership, transportation & logistics, legal practice, and thought leadership.', images: ['/images/kyatmaja-lookman.jpg'], type: 'website' },
-  robots: { index: true, follow: true }
-};
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id"><body><SiteHeader/>{children}<SiteFooter/></body></html>;
-=======
   openGraph: {
     title: 'Kyatmaja Lookman — Pemimpin Industri Logistik, Praktisi Hukum & Akademisi',
     description:
@@ -158,5 +144,4 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </body>
     </html>
   );
->>>>>>> 5022fe4 (enrich SEO metadata dan person schema)
 }
