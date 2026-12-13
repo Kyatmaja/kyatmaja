@@ -32,7 +32,7 @@ export default function AcademicPage() {
             Pendidikan dan <em>pengembangan ilmu.</em>
           </>
         }
-        description="Latar belakang pendidikan lintas disiplin Dr. Kyatmaja Lookman di bidang manajemen teknologi, hukum, akuntansi, strategi bisnis, dan ketahanan nasional."
+        description="Latar belakang pendidikan lintas disiplin Dr. Kyatmaja Lookman, B.Com., S.H., M.H., M.B.A., Ak. di bidang manajemen teknologi, hukum, akuntansi, strategi bisnis, dan ketahanan nasional."
       />
       <section className="education-section section-pad">
         <div className="section-heading">

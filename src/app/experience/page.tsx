@@ -5,7 +5,7 @@ import { PageIntro } from '@/components/site-shell';
 export const metadata: Metadata = {
   title: 'Pengalaman Profesional & Kepemimpinan Lintas Sektor',
   description:
-    'Rekam jejak lebih dari 20 tahun Dr. Kyatmaja Lookman sebagai Direktur Utama PT. Lookman Djaja Logistics, Managing Partner Kantor Hukum Kamselindo dan Rekan, Dosen Universitas Kalbis, serta Dewan Penasihat ITS.',
+    'Rekam jejak lebih dari 20 tahun Dr. Kyatmaja Lookman, B.Com., S.H., M.H., M.B.A., Ak. sebagai Direktur Utama PT. Lookman Djaja Logistics, Managing Partner Kantor Hukum Kamselindo dan Rekan, Dosen Universitas Kalbis, serta Dewan Penasihat ITS.',
   keywords: [
     'pengalaman Kyatmaja Lookman',
     'Direktur Utama Lookman Djaja',
@@ -30,7 +30,7 @@ export default function ExperiencePage() {
             Pengalaman dan <em>kepemimpinan.</em>
           </>
         }
-        description="Peran profesional dan kepemimpinan Dr. Kyatmaja Lookman di sektor transportasi, logistik, properti, praktik hukum, dan pendidikan tinggi."
+        description="Peran profesional dan kepemimpinan Dr. Kyatmaja Lookman, B.Com., S.H., M.H., M.B.A., Ak. di sektor transportasi, logistik, properti, praktik hukum, dan pendidikan tinggi."
       />
       <section className="experience-section section-pad">
         <div className="experience-layout">

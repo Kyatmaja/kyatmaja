@@ -6,7 +6,7 @@ import { PageIntro } from '@/components/site-shell';
 export const metadata: Metadata = {
   title: 'Bisnis & Kepemimpinan — Lookman Djaja Group & Ekosistem Multimoda',
   description:
-    'Kepemimpinan bisnis Dr. Kyatmaja Lookman pada PT. Lookman Djaja Logistics, PT. Lookman Djaja Land, PT. Pancanaka Nusantara Jaya, PT. LSP Ekosistem Multimoda Indonesia, dan PT. Gudang Bang Indonesia.',
+    'Kepemimpinan bisnis Dr. Kyatmaja Lookman, B.Com., S.H., M.H., M.B.A., Ak. pada PT. Lookman Djaja Logistics, PT. Lookman Djaja Land, PT. Pancanaka Nusantara Jaya, PT. LSP Ekosistem Multimoda Indonesia, dan PT. Gudang Bang Indonesia.',
   keywords: [
     'Lookman Djaja',
     'PT. Lookman Djaja Logistics',
@@ -40,7 +40,7 @@ export default function BusinessPage() {
             Bisnis, industri, dan <em>kepemimpinan.</em>
           </>
         }
-        description="Kepemimpinan Dr. Kyatmaja Lookman pada kelompok usaha Lookman Djaja dan ekosistem logistik, pergudangan, properti, serta transportasi multimoda di Indonesia."
+        description="Kepemimpinan Dr. Kyatmaja Lookman, B.Com., S.H., M.H., M.B.A., Ak. pada kelompok usaha Lookman Djaja dan ekosistem logistik, pergudangan, properti, serta transportasi multimoda di Indonesia."
       />
       <section className="page-content section-pad">
         <p className="page-lead">

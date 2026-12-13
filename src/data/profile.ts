@@ -432,4 +432,6 @@ export const socialLinks: SocialLinkItem[] = [
   { label: 'Facebook', handle: 'kyatmaja', href: 'https://www.facebook.com/kyatmaja/' },
   { label: 'Facebook (Kyatmaja Lookman)', handle: 'kyatmajalookman', href: 'https://www.facebook.com/kyatmajalookman' },
   { label: 'ORCID', handle: 'Kyatmaja Lookman', href: 'https://orcid.org/0000-0001-9830-8967' },
+  { label: 'Google Scholar', handle: 'Kyatmaja Lookman', href: 'https://scholar.google.com/citations?user=DvBTcqkAAAAJ&hl=en&oi=sra' },
+  { label: 'Sinta', handle: 'Kyatmaja Lookman', href: 'https://sinta.kemdiktisaintek.go.id/authors/profile/6988149' },
 ];
