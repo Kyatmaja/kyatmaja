@@ -109,11 +109,6 @@ export const metadata: Metadata = {
     'manajemen teknologi ITS',
     'publikasi ilmiah logistik',
   ],
-  icons: {
-    icon: '/icon.svg',
-    shortcut: '/icon.svg',
-    apple: '/icon.svg',
-  },
   openGraph: {
     title: 'Kyatmaja Lookman — Pemimpin Industri Logistik, Praktisi Hukum & Akademisi',
     description:
