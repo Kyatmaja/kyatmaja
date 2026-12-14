@@ -9,24 +9,77 @@ export const metadata: Metadata = {
     'Kepemimpinan bisnis Dr. Kyatmaja Lookman, B.Com., S.H., M.H., M.B.A., Ak. pada PT. Lookman Djaja Logistics, PT. Lookman Djaja Land, PT. Pancanaka Nusantara Jaya, PT. LSP Ekosistem Multimoda Indonesia, dan PT. Gudang Bang Indonesia.',
   keywords: [
     'Lookman Djaja',
+    'lookmandjaja.com',
     'PT. Lookman Djaja Logistics',
     'PT. Lookman Djaja Land',
+    'lookmandjajaland.com',
     'PT. Pancanaka Nusantara Jaya',
     'PT. LSP Ekosistem Multimoda Indonesia',
     'PT. Gudang Bang Indonesia',
+    'gudangbang.com',
     'perusahaan logistik dan transportasi Indonesia',
+    'pergudangan dan properti logistik Indonesia',
   ],
+  openGraph: {
+    title: 'Bisnis & Kepemimpinan — Lookman Djaja Group & Ekosistem Multimoda',
+    description:
+      'Kepemimpinan Dr. Kyatmaja Lookman pada sektor logistik, angkutan darat, properti/lahan, pergudangan, dan sertifikasi ekosistem multimoda di Indonesia.',
+    url: 'https://www.kyatmaja.com/business',
+    siteName: 'Kyatmaja Lookman',
+    type: 'website',
+    locale: 'id_ID',
+  },
   alternates: {
     canonical: 'https://www.kyatmaja.com/business',
   },
 };
 
-const companies = [
-  ['PT. Lookman Djaja Logistics', 'Direktur Utama', '2005 — Sekarang', 'Logistik, angkutan darat & rantai pasok'],
-  ['PT. Lookman Djaja Land', 'Direktur Utama', '2014 — Sekarang', 'Pengelolaan aset & pengembangan properti'],
-  ['PT. Gudang Bang Indonesia', 'Komisaris', '2016 — Sekarang', 'Tata kelola & ekosistem pergudangan'],
-  ['PT. LSP Ekosistem Multimoda Indonesia', 'Komisaris', '2020 — Sekarang', 'Sertifikasi kompetensi ekosistem multimoda'],
-  ['PT. Pancanaka Nusantara Jaya', 'Direktur Utama', '2021 — Sekarang', 'Pengembangan usaha & strategi korporasi'],
+interface CompanyItem {
+  name: string;
+  role: string;
+  period: string;
+  focus: string;
+  url?: string;
+  linkLabel?: string;
+}
+
+const companies: CompanyItem[] = [
+  {
+    name: 'PT. Lookman Djaja Logistics',
+    role: 'Direktur Utama',
+    period: '2005 — Sekarang',
+    focus: 'Logistik, angkutan darat & rantai pasok',
+    url: 'https://www.lookmandjaja.com/',
+    linkLabel: 'Kunjungi Lookman Djaja',
+  },
+  {
+    name: 'PT. Lookman Djaja Land',
+    role: 'Direktur Utama',
+    period: '2014 — Sekarang',
+    focus: 'Pengelolaan aset & pengembangan properti',
+    url: 'https://lookmandjajaland.com/',
+    linkLabel: 'Kunjungi Lookman Djaja Land',
+  },
+  {
+    name: 'PT. Gudang Bang Indonesia',
+    role: 'Komisaris',
+    period: '2016 — Sekarang',
+    focus: 'Tata kelola & ekosistem pergudangan',
+    url: 'https://gudangbang.com/',
+    linkLabel: 'Kunjungi Gudang Bang',
+  },
+  {
+    name: 'PT. LSP Ekosistem Multimoda Indonesia',
+    role: 'Komisaris',
+    period: '2020 — Sekarang',
+    focus: 'Sertifikasi kompetensi ekosistem multimoda',
+  },
+  {
+    name: 'PT. Pancanaka Nusantara Jaya',
+    role: 'Direktur Utama',
+    period: '2021 — Sekarang',
+    focus: 'Pengembangan usaha & strategi korporasi',
+  },
 ];
 
 export default function BusinessPage() {
@@ -56,13 +109,23 @@ export default function BusinessPage() {
           </p>
         </div>
         <div className="page-card-grid">
-          {companies.map(([name, role, period, focus]) => (
-            <article className="page-card" key={name}>
-              <span className="timeline-area">{focus}</span>
-              <h2>{name}</h2>
+          {companies.map((company) => (
+            <article className="page-card" key={company.name}>
+              <span className="timeline-area">{company.focus}</span>
+              <h2>{company.name}</h2>
               <p>
-                <strong>{role}</strong> · {period}
+                <strong>{company.role}</strong> · {company.period}
               </p>
+              {company.url && (
+                <a
+                  href={company.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="page-link"
+                >
+                  {company.linkLabel ?? 'Kunjungi situs resmi'} <ArrowUpRight size={15} />
+                </a>
+              )}
             </article>
           ))}
         </div>

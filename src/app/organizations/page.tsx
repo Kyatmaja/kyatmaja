@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   keywords: [
     'organisasi Kyatmaja Lookman',
     'Ketua Umum KAMSELINDO',
+    'kamselindo.com',
     'Perkumpulan Keamanan dan Keselamatan Indonesia',
     'Ketua Umum IKATI SESKO TNI',
     'Himpunan Kurator dan Pengurus Indonesia HKPI',
@@ -28,6 +29,14 @@ export const metadata: Metadata = {
   },
 };
 
+function getOrganizationUrl(orgName: string): { href: string; label: string } | null {
+  const normalized = orgName.toLowerCase();
+  if (normalized.includes('kamselindo') || normalized.includes('keamanan dan keselamatan indonesia')) {
+    return { href: 'https://kamselindo.com/', label: 'Situs KAMSELINDO' };
+  }
+  return null;
+}
+
 export default function OrganizationsPage() {
   return (
     <main>
@@ -43,16 +52,32 @@ export default function OrganizationsPage() {
       />
       <section className="organization-section section-pad">
         <div className="org-list">
-          {organizations.map((o, i) => (
-            <article className="org-item" key={`${o.org}-${o.role}-${i}`}>
-              <span className="org-count">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{o.role}</h3>
-                <p>{o.org}</p>
-              </div>
-              <time>{o.period}</time>
-            </article>
-          ))}
+          {organizations.map((o, i) => {
+            const orgLink = getOrganizationUrl(o.org);
+
+            return (
+              <article className="org-item" key={`${o.org}-${o.role}-${i}`}>
+                <span className="org-count">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{o.role}</h3>
+                  <p>{o.org}</p>
+                  {orgLink && (
+                    <div style={{ marginTop: 6 }}>
+                      <a
+                        href={orgLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link"
+                      >
+                        {orgLink.label} <ArrowUpRight size={15} />
+                      </a>
+                    </div>
+                  )}
+                </div>
+                <time>{o.period}</time>
+              </article>
+            );
+          })}
         </div>
         <div className="page-copy" style={{ marginTop: 32 }}>
           <p>
@@ -62,6 +87,44 @@ export default function OrganizationsPage() {
             <Link href="/contact" className="text-link">
               Hubungi untuk kolaborasi <ArrowUpRight size={15} />
             </Link>
+          </p>
+          <p>
+            Laman ekosistem terkait:{' '}
+            <a
+              href="https://kamselindo.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              KAMSELINDO <ArrowUpRight size={15} />
+            </a>
+            {' · '}
+            <a
+              href="https://www.lookmandjaja.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              Lookman Djaja <ArrowUpRight size={15} />
+            </a>
+            {' · '}
+            <a
+              href="https://lookmandjajaland.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              Lookman Djaja Land <ArrowUpRight size={15} />
+            </a>
+            {' · '}
+            <a
+              href="https://gudangbang.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              Gudang Bang <ArrowUpRight size={15} />
+            </a>
           </p>
         </div>
       </section>

@@ -7,6 +7,7 @@ import {
   BookOpen,
   BriefcaseBusiness,
   Building2,
+  Globe,
   Scale,
   Truck,
 } from 'lucide-react';
@@ -24,7 +25,21 @@ import {
 export const metadata: Metadata = {
   title: 'Kyatmaja Lookman — Pemimpin Industri Logistik, Praktisi Hukum & Akademisi',
   description:
-    'Situs resmi Dr. Kyatmaja Lookman, B.Com., S.H., M.H., M.B.A., Ak. — Direktur Utama PT. Lookman Djaja Logistics, Ketua Umum KAMSELINDO, praktisi hukum, kurator, mediator, dan akademisi.',
+    'Situs resmi Dr. Kyatmaja Lookman, B.Com., S.H., M.H., M.B.A., Ak. — Direktur Utama PT. Lookman Djaja Logistics, PT. Lookman Djaja Land, Komisaris PT. Gudang Bang Indonesia, Ketua Umum KAMSELINDO, praktisi hukum, kurator, mediator, dan akademisi.',
+  keywords: [
+    'Kyatmaja Lookman',
+    'Dr. Kyatmaja Lookman',
+    'Lookman Djaja',
+    'lookmandjaja.com',
+    'Lookman Djaja Land',
+    'lookmandjajaland.com',
+    'Gudang Bang',
+    'gudangbang.com',
+    'KAMSELINDO',
+    'kamselindo.com',
+    'logistik dan transportasi Indonesia',
+    'praktisi hukum dan akademisi',
+  ],
   alternates: {
     canonical: 'https://www.kyatmaja.com',
   },
@@ -34,28 +49,45 @@ const areas = [
   {
     icon: Truck,
     title: 'Transportasi & Logistik',
-    text: 'Kepemimpinan pada PT. Lookman Djaja Logistics, PT. Lookman Djaja Land, serta ekosistem multimoda dan keselamatan angkutan darat.',
+    text: 'Kepemimpinan pada PT. Lookman Djaja Logistics, PT. Lookman Djaja Land, PT. Gudang Bang Indonesia, serta ekosistem multimoda dan keselamatan angkutan darat.',
     href: '/business',
+    externalLinks: [
+      { label: 'Lookman Djaja', href: 'https://www.lookmandjaja.com/' },
+      { label: 'Lookman Djaja Land', href: 'https://lookmandjajaland.com/' },
+      { label: 'Gudang Bang', href: 'https://gudangbang.com/' },
+    ],
   },
   {
     icon: Building2,
     title: 'Kepemimpinan & Organisasi',
     text: `${experience.length} peran strategis lintas perusahaan dan ${organizations.length} kepengurusan organisasi nasional, termasuk Ketua Umum KAMSELINDO dan IKATI SESKO TNI.`,
     href: '/experience',
+    externalLinks: [
+      { label: 'KAMSELINDO', href: 'https://kamselindo.com/' },
+    ],
   },
   {
     icon: Scale,
     title: 'Hukum, Kurator, Mediator & Sertifikasi',
     text: `Praktik hukum di Kantor Hukum Kamselindo dan Rekan, kurator & pengurus kepailitan, mediator, serta ${certifications.length} pelatihan dan sertifikasi nasional maupun internasional.`,
     href: '/about',
+    externalLinks: [],
   },
   {
     icon: BookOpen,
     title: 'Akademik, Riset & Penghargaan',
     text: `Doktor Manajemen Teknologi ITS dan Dosen Universitas Kalbis dengan ${education.length} jenjang pendidikan, ${publications.length} publikasi ilmiah logistik & hukum, serta ${awards.length} penghargaan.`,
     href: '/academic',
+    externalLinks: [],
   },
 ];
+
+const ecosystemSites = [
+  ['Lookman Djaja', 'https://www.lookmandjaja.com/'],
+  ['Lookman Djaja Land', 'https://lookmandjajaland.com/'],
+  ['Gudang Bang', 'https://gudangbang.com/'],
+  ['KAMSELINDO', 'https://kamselindo.com/'],
+] as const;
 
 export default function Home() {
   return (
@@ -124,10 +156,44 @@ export default function Home() {
           </p>
           <div className="intro-detail">
             <p>
-              Perjalanan profesional saya berangkat dari industri transportasi dan logistik bersama
-              Lookman Djaja Group, lalu berkembang ke berbagai bidang yang saling terhubung:
-              kepemimpinan perusahaan, praktik hukum, mediasi dan kepailitan, organisasi keselamatan
-              nasional (KAMSELINDO), serta pendidikan tinggi.
+              Perjalanan profesional saya berangkat dari industri transportasi dan logistik bersama{' '}
+              <a
+                href="https://www.lookmandjaja.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                Lookman Djaja Group
+              </a>
+              , lalu berkembang ke berbagai bidang yang saling terhubung: pengelolaan properti dan
+              aset melalui{' '}
+              <a
+                href="https://lookmandjajaland.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                Lookman Djaja Land
+              </a>
+              , ekosistem pergudangan bersama{' '}
+              <a
+                href="https://gudangbang.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                Gudang Bang
+              </a>
+              , praktik hukum, mediasi dan kepailitan, organisasi keselamatan nasional (
+              <a
+                href="https://kamselindo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                KAMSELINDO
+              </a>
+              ), serta pendidikan tinggi.
             </p>
             <p>
               Situs resmi ini merangkum rekam jejak profesional, pendidikan, sertifikasi kompetensi,
@@ -174,6 +240,23 @@ export default function Home() {
                 </div>
                 <h3>{a.title}</h3>
                 <p>{a.text}</p>
+                {a.externalLinks.length > 0 && (
+                  <p style={{ marginTop: 10 }}>
+                    {a.externalLinks.map((ext, idx) => (
+                      <span key={ext.href}>
+                        {idx > 0 && ' · '}
+                        <a
+                          href={ext.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-link"
+                        >
+                          {ext.label} <ArrowUpRight size={13} />
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                )}
                 <Link href={a.href} className="page-link">
                   Jelajahi <ArrowUpRight size={14} />
                 </Link>
@@ -213,6 +296,16 @@ export default function Home() {
               <BriefcaseBusiness size={15} />
               <ArrowUpRight size={17} />
             </Link>
+          ))}
+          <span className="social-panel-label" style={{ marginTop: 18 }}>
+            ENTITAS &amp; ORGANISASI
+          </span>
+          {ecosystemSites.map(([label, href]) => (
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+              <span>{label}</span>
+              <Globe size={15} />
+              <ArrowUpRight size={17} />
+            </a>
           ))}
         </div>
       </section>
